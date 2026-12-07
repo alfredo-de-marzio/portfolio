@@ -14,9 +14,7 @@ imagealt: Block diagram of the R-1234yf vapor-compression cycle. Refrigerant flo
 
 ## Overview
 
-Many new cars use R-1234yf instead of R-134a in their air-conditioning systems. In this project I took an automobile A/C system with a known R-134a design and asked what has to change when it switches to R-1234yf while still delivering the same 6.5 kW of cooling at the same evaporator and condenser temperatures.
-
-Using R-1234yf property tables, I found the pressure, enthalpy and phase at each point in the cycle, calculated the system's performance, and compared it with the R-134a baseline. The results show which components need to be redesigned and what the switch costs in efficiency.
+In this project, I took an automobile A/C system that uses R-134a refrigerant and asked what would happen if the refrigerant were changed to R-1234yf while keeping the same cooling capacity. Using R-1234yf property tables, I found the pressure, enthalpy and phase at each point in the cycle and compared the results with the original R-134a cycle. Ultimately, the results show which components would need to be redesigned and what the switch would cost in efficiency.
 
 ## System and assumptions
 
