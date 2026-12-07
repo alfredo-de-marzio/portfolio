@@ -44,25 +44,35 @@ Both temperatures are exact entries in the saturated temperature table, so no in
 
 ## Part B: Thermodynamic states
 
-State 1, saturated vapor at 5 °C: h\_1 = h\_g = 366.52 kJ/kg, s\_1 = s\_g = 1.5987 kJ/(kg·K), v\_1 = v\_g = 0.048235 m³/kg
+### State 1: compressor inlet (saturated vapor at 5 °C)
 
-State 3, saturated liquid at 50 °C: h\_3 = h\_f = 269.85 kJ/kg
+The compressor inlet is saturated vapor, so its properties come straight from the 5 °C row:
 
-State 4, expansion-valve outlet: h\_4 = h\_3 = 269.85 kJ/kg. At 5 °C this is a two-phase mixture:
+h\_1 = h\_g = 366.52 kJ/kg, s\_1 = s\_g = 1.5987 kJ/(kg·K), v\_1 = v\_g = 0.048235 m³/kg
 
-x\_4 = (h\_4 − h\_f) / (h\_g − h\_f) = (269.85 − 206.51) / (366.52 − 206.51) = 0.396
+### State 3: condenser outlet (saturated liquid at 50 °C)
 
-State 2s, ideal compressor outlet: s\_2s = s\_1 = 1.5987 kJ/(kg·K) at 13.023 bar.
+The condenser outlet is saturated liquid, so h\_3 comes from the 50 °C row:
 
-Before looking up the superheated table, I compared s\_2s with the saturated-vapor entropy at the condenser pressure: s\_g(50 °C) = 1.6092 kJ/(kg·K). Because s\_2s < s\_g, state 2s lies inside the saturation dome, so it is a two-phase mixture rather than superheated vapor:
+h\_3 = h\_f = 269.85 kJ/kg
 
-x\_2s = (s\_2s − s\_f) / (s\_g − s\_f) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.972
+### State 4: expansion-valve outlet
 
-h\_2s = h\_f + x\_2s (h\_g − h\_f) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
+The valve does not change enthalpy, so h\_4 = h\_3 = 269.85 kJ/kg. This value lies between h\_f and h\_g at 5 °C, so state 4 is a two-phase mixture. Its quality shows how much refrigerant flashes to vapor:
 
-State 2, actual compressor outlet:
+h\_fg(5 °C) = h\_g − h\_f = 366.52 − 206.51 = 160.01 kJ/kg
 
-h\_2 = h\_1 + (h\_2s − h\_1) / η\_c = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
+x\_4 = (h\_4 − h\_f) / h\_fg = (269.85 − 206.51) / 160.01 = 63.34 / 160.01 = 0.396
+
+### State 2: compressor outlet
+
+The compressor is not ideal (η\_c = 0.75), so I first found the ideal outlet, then corrected it for the losses.
+
+1. Ideal outlet entropy. An ideal compressor keeps entropy constant: s\_2s = s\_1 = 1.5987 kJ/(kg·K) at 13.023 bar.
+2. Phase check. Before using the superheated table, I compared s\_2s with the saturated values at 50 °C (s\_f = 1.2312, s\_g = 1.6092 kJ/(kg·K)). Since s\_2s < s\_g, state 2s is inside the dome.
+3. Quality: s\_fg = 1.6092 − 1.2312 = 0.3780, so x\_2s = (1.5987 − 1.2312) / 0.3780 = 0.3675 / 0.3780 = 0.9722
+4. Ideal outlet enthalpy: h\_fg(50 °C) = 391.98 − 269.85 = 122.13 kJ/kg, so h\_2s = h\_f + x\_2s h\_fg = 269.85 + 0.9722 × 122.13 = 388.59 kJ/kg
+5. Actual outlet enthalpy. The real compressor needs more work than the ideal one, so h\_2 = h\_1 + (h\_2s − h\_1) / η\_c = 366.52 + (388.59 − 366.52) / 0.75 = 366.52 + 22.07 / 0.75 = 366.52 + 29.43 = 395.95 kJ/kg
 
 Since h\_2 = 395.95 > h\_g(50 °C) = 391.98 kJ/kg, the actual outlet is superheated vapor.
 
@@ -80,14 +90,29 @@ Units for the last column: s in kJ/(kg·K), v in m³/kg.
 
 ## Part C: System performance
 
-| Quantity | Calculation | Result |
-|---|---|---|
-| Refrigeration effect | q\_e = h\_1 − h\_4 = 366.52 − 269.85 | 96.67 kJ/kg |
-| Mass flow rate | ṁ = Q̇\_e / q\_e = 6.50 / 96.67 | 0.06724 kg/s |
-| Compressor power | Ẇ\_c = ṁ (h\_2 − h\_1) = 0.06724 × (395.95 − 366.52) | 1.98 kW |
-| Cooling COP | COP\_R = Q̇\_e / Ẇ\_c = 6.50 / 1.98 | 3.29 |
-| Condenser heat rejection | Q̇\_c = Q̇\_e + Ẇ\_c = 6.50 + 1.98 | 8.48 kW |
-| Compressor inlet volume flow | V̇\_1 = ṁ v\_1 = 0.06724 × 0.048235 = 0.003243 m³/s | 11.68 m³/h |
+1. Refrigeration effect: the heat each kilogram absorbs in the evaporator.
+
+   q\_e = h\_1 − h\_4 = 366.52 − 269.85 = 96.67 kJ/kg
+
+2. Mass flow rate: the cooling load is a power, but q\_e is per kilogram, so dividing gives how much refrigerant must circulate.
+
+   ṁ = Q̇\_e / q\_e = 6.50 kW / 96.67 kJ/kg = 0.06724 kg/s
+
+3. Compressor power: the work per kilogram (h\_2 − h\_1) times the mass flow.
+
+   h\_2 − h\_1 = 395.95 − 366.52 = 29.43 kJ/kg, so Ẇ\_c = 0.06724 × 29.43 = 1.98 kW (1.9786 kW before rounding)
+
+4. Cooling COP: how much cooling is delivered per unit of compressor power.
+
+   COP\_R = Q̇\_e / Ẇ\_c = 6.50 / 1.9786 = 3.29 (using the unrounded power)
+
+5. Condenser heat rejection: by energy balance, the condenser rejects the absorbed heat plus the compressor work.
+
+   Q̇\_c = Q̇\_e + Ẇ\_c = 6.50 + 1.98 = 8.48 kW
+
+6. Compressor inlet volume flow: needed to size the compressor, since it moves a fixed volume per revolution.
+
+   V̇\_1 = ṁ v\_1 = 0.06724 × 0.048235 = 0.003243 m³/s × 3600 s/h = 11.68 m³/h
 
 ## Part D: Comparison with R-134a
 
