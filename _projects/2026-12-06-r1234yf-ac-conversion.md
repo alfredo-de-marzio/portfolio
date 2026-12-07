@@ -7,8 +7,8 @@ technologies:
   - Refrigeration cycles
   - Property tables
 featured: false   # change to true to always show this project on your home page
-image: /assets/images/r1234yf-ts-diagram.png
-imagealt: T-s diagram of the R-1234yf refrigeration cycle, showing the saturation dome, the four cycle states, and the ideal compressor outlet falling just inside the dome.
+image: /assets/images/r1234yf-cycle-diagram.png
+imagealt: Block diagram of the R-1234yf vapor-compression cycle. Refrigerant flows from the compressor to the condenser, expansion valve and evaporator through states 1 to 4. Heat leaves the condenser (8.48 kW), work enters the compressor (1.98 kW) and heat enters the evaporator (6.50 kW).
 ---
 
 *MAE 2210 Thermodynamics, portfolio project*
@@ -25,13 +25,13 @@ The system is a standard vapor-compression cycle: compressor (1 → 2), condense
 
 | Design requirement | Value |
 |---|---|
-| Evaporator cooling capacity, Q̇ₑ | 6.50 kW |
+| Evaporator cooling capacity, Q̇<sub>e</sub> | 6.50 kW |
 | Evaporator saturation temperature | 5 °C |
 | Condenser saturation temperature | 50 °C |
 | Compressor inlet | Saturated vapor (no superheat) |
 | Condenser outlet | Saturated liquid (no subcooling) |
-| Compressor isentropic efficiency, η_c | 0.75 |
-| Expansion valve | Isenthalpic (h₄ = h₃) |
+| Compressor isentropic efficiency, η<sub>c</sub> | 0.75 |
+| Expansion valve | Isenthalpic (h<sub>4</sub> = h<sub>3</sub>) |
 
 Other assumptions: steady state, no pressure losses in the heat exchangers or lines, and negligible kinetic and potential energy changes.
 
@@ -41,56 +41,60 @@ Property data: R-1234yf saturated tables (ASHRAE data, course-supplied spreadshe
 
 Both temperatures are exact entries in the saturated temperature table, so no interpolation was needed.
 
-- Evaporator: P₁ = P₄ = P_sat(5 °C) = 3.731 bar
-- Condenser: P₂ = P₃ = P_sat(50 °C) = 13.023 bar
-- Pressure ratio: r_p = 13.023 / 3.731 = 3.49 (R-134a: 3.64)
+- Evaporator: P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C) = 3.731 bar
+- Condenser: P<sub>2</sub> = P<sub>3</sub> = P<sub>sat</sub>(50 °C) = 13.023 bar
+- Pressure ratio: r<sub>p</sub> = 13.023 / 3.731 = 3.49 (R-134a: 3.64)
 
 ## Part B: Thermodynamic states
 
-State 1, saturated vapor at 5 °C: h₁ = h_g = 366.52 kJ/kg, s₁ = s_g = 1.5987 kJ/(kg·K), v₁ = v_g = 0.048235 m³/kg
+State 1, saturated vapor at 5 °C: h<sub>1</sub> = h<sub>g</sub> = 366.52 kJ/kg, s<sub>1</sub> = s<sub>g</sub> = 1.5987 kJ/(kg·K), v<sub>1</sub> = v<sub>g</sub> = 0.048235 m³/kg
 
-State 3, saturated liquid at 50 °C: h₃ = h_f = 269.85 kJ/kg
+State 3, saturated liquid at 50 °C: h<sub>3</sub> = h<sub>f</sub> = 269.85 kJ/kg
 
-State 4, expansion-valve outlet: h₄ = h₃ = 269.85 kJ/kg. At 5 °C this is a two-phase mixture:
+State 4, expansion-valve outlet: h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg. At 5 °C this is a two-phase mixture:
 
-x₄ = (h₄ − h_f) / (h_g − h_f) = (269.85 − 206.51) / (366.52 − 206.51) = 0.396
+x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>) / (h<sub>g</sub> − h<sub>f</sub>) = (269.85 − 206.51) / (366.52 − 206.51) = 0.396
 
-State 2s, ideal compressor outlet: s₂ₛ = s₁ = 1.5987 kJ/(kg·K) at 13.023 bar.
+State 2s, ideal compressor outlet: s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K) at 13.023 bar.
 
-Before looking up the superheated table, I compared s₂ₛ with the saturated-vapor entropy at the condenser pressure: s_g(50 °C) = 1.6092 kJ/(kg·K). Because s₂ₛ < s_g, state 2s lies inside the saturation dome, so it is a two-phase mixture rather than superheated vapor:
+Before looking up the superheated table, I compared s<sub>2s</sub> with the saturated-vapor entropy at the condenser pressure: s<sub>g</sub>(50 °C) = 1.6092 kJ/(kg·K). Because s<sub>2s</sub> < s<sub>g</sub>, state 2s lies inside the saturation dome, so it is a two-phase mixture rather than superheated vapor:
 
-x₂ₛ = (s₂ₛ − s_f) / (s_g − s_f) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.972
+x<sub>2s</sub> = (s<sub>2s</sub> − s<sub>f</sub>) / (s<sub>g</sub> − s<sub>f</sub>) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.972
 
-h₂ₛ = h_f + x₂ₛ (h_g − h_f) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
+h<sub>2s</sub> = h<sub>f</sub> + x<sub>2s</sub> (h<sub>g</sub> − h<sub>f</sub>) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
+
+The T-s diagram below shows why: the saturated vapor line of R-1234yf leans to the right, so a vertical (isentropic) line from state 1 ends just inside the dome at the condenser temperature.
+
+![T-s diagram of the R-1234yf cycle, showing the ideal compressor outlet 2s just inside the saturation dome and the actual outlet 2 in the superheated region]({{ "/assets/images/r1234yf-ts-diagram.png" | relative_url }})
 
 State 2, actual compressor outlet:
 
-h₂ = h₁ + (h₂ₛ − h₁) / η_c = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
+h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub> = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
 
-Since h₂ = 395.95 > h_g(50 °C) = 391.98 kJ/kg, the actual outlet is superheated vapor. Interpolating in the 13 bar superheated table (h = 392.0 kJ/kg at 50 °C, 398.3 kJ/kg at 55 °C):
-
-T₂ ≈ 50 + 5 × (395.95 − 392.0) / (398.3 − 392.0) ≈ 53 °C
+Since h<sub>2</sub> = 395.95 > h<sub>g</sub>(50 °C) = 391.98 kJ/kg, the actual outlet is superheated vapor.
 
 ### State table
 
-| State | Description | P (bar) | T (°C) | h (kJ/kg) | Other |
+| State | Phase | P (bar) | T (°C) | h (kJ/kg) | Other |
 |---|---|---|---|---|---|
-| 1 | Saturated vapor, compressor inlet | 3.731 | 5 | 366.52 | s = 1.5987 kJ/(kg·K), v = 0.048235 m³/kg |
-| 2s | Isentropic outlet, two-phase | 13.023 | 50 | 388.59 | x = 0.972 |
-| 2 | Actual outlet, superheated vapor | 13.023 | ≈ 53 | 395.95 | |
-| 3 | Saturated liquid, condenser outlet | 13.023 | 50 | 269.85 | |
-| 4 | Two-phase mixture, valve outlet | 3.731 | 5 | 269.85 | x = 0.396 |
+| 1 | Saturated vapor | 3.731 | 5 | 366.52 | s = 1.5987, v = 0.048235 |
+| 2s | Two-phase (ideal outlet) | 13.023 | 50 | 388.59 | x = 0.972 |
+| 2 | Superheated vapor | 13.023 | — | 395.95 | |
+| 3 | Saturated liquid | 13.023 | 50 | 269.85 | |
+| 4 | Two-phase mixture | 3.731 | 5 | 269.85 | x = 0.396 |
+
+Units for the last column: s in kJ/(kg·K), v in m³/kg.
 
 ## Part C: System performance
 
 | Quantity | Calculation | Result |
 |---|---|---|
-| Refrigeration effect | qₑ = h₁ − h₄ = 366.52 − 269.85 | 96.67 kJ/kg |
-| Mass flow rate | ṁ = Q̇ₑ / qₑ = 6.50 / 96.67 | 0.06724 kg/s |
-| Compressor power | Ẇ_c = ṁ (h₂ − h₁) = 0.06724 × (395.95 − 366.52) | 1.98 kW |
-| Cooling COP | COP_R = Q̇ₑ / Ẇ_c = 6.50 / 1.98 | 3.29 |
-| Condenser heat rejection | Q̇_c = Q̇ₑ + Ẇ_c = 6.50 + 1.98 | 8.48 kW |
-| Compressor inlet volume flow | V̇₁ = ṁ v₁ = 0.06724 × 0.048235 = 0.003243 m³/s | 11.68 m³/h |
+| Refrigeration effect | q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 366.52 − 269.85 | 96.67 kJ/kg |
+| Mass flow rate | ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = 6.50 / 96.67 | 0.06724 kg/s |
+| Compressor power | Ẇ<sub>c</sub> = ṁ (h<sub>2</sub> − h<sub>1</sub>) = 0.06724 × (395.95 − 366.52) | 1.98 kW |
+| Cooling COP | COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = 6.50 / 1.98 | 3.29 |
+| Condenser heat rejection | Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 + 1.98 | 8.48 kW |
+| Compressor inlet volume flow | V̇<sub>1</sub> = ṁ v<sub>1</sub> = 0.06724 × 0.048235 = 0.003243 m³/s | 11.68 m³/h |
 
 ## Part D: Comparison with R-134a
 
@@ -109,11 +113,11 @@ Percent change = (R-1234yf − R-134a) / R-134a × 100
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3 % |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6 % |
 
-\*The two property tables measure enthalpy from different reference states, so only enthalpy differences (such as qₑ or h₂ − h₁) can be compared between refrigerants.
+\*Each refrigerant's property table measures enthalpy from its own reference point, so the two discharge enthalpies cannot be compared directly. Only differences in enthalpy, such as q<sub>e</sub> or h<sub>2</sub> − h<sub>1</sub>, can be compared between refrigerants.
 
-Required compressor displacement. With the same rotational speed and volumetric efficiency, V̇₁ = η_v V_d N gives
+Required compressor displacement. With the same rotational speed and volumetric efficiency, V̇<sub>1</sub> = η<sub>v</sub> V<sub>d</sub> N gives
 
-V_d,yf / V_d,134a = V̇₁,yf / V̇₁,134a = 11.68 / 10.19 = 1.146
+V<sub>d,yf</sub> / V<sub>d,134a</sub> = V̇<sub>1,yf</sub> / V̇<sub>1,134a</sub> = 11.68 / 10.19 = 1.146
 
 so the compressor needs about 14.6 % more displacement.
 
@@ -125,7 +129,7 @@ Meeting the same cooling load with a higher mass flow rate necessitates changes 
 
 Other parts of the system see less of an effect. The evaporator pressure increases 2.9 % and the condenser pressure decreases 1.3 %. Because the operating pressures are nearly unchanged, existing components of the system remain within their design limits. The condenser must reject 2.3 % more heat (8.48 kW vs 8.29 kW). Because of these relatively minor changes, R-1234yf is considered a near drop-in replacement. The main disadvantage is the loss in efficiency. The coefficient of performance drops 9.5 %, from 3.63 to 3.29, so the engine must supply more power to the compressor to achieve the same level of cooling as with R-134a.
 
-Unexpected results were also obtained with this analysis. The ideal compressor outlet (state 2s) lies within the saturation dome of R-1234yf, because the saturated vapor line of R-1234yf on a T-s diagram slants to the right. In reality, the compressor outlet is superheated at about 53 °C, so only vapor enters the condenser. In this analysis it was assumed that the temperatures of the evaporator and condenser were constant and that there were no pressure drops across either of the heat exchangers. Other aspects to consider in a more in-depth analysis would include the effects of compressor speed on performance and heat exchanger size.
+Unexpected results were also obtained with this analysis. The ideal compressor outlet (state 2s) lies within the saturation dome of R-1234yf, because the saturated vapor line of R-1234yf on a T-s diagram slants to the right. In reality, the compressor outlet is superheated, so only vapor enters the condenser. In this analysis it was assumed that the temperatures of the evaporator and condenser were constant and that there were no pressure drops across either of the heat exchangers. Other aspects to consider in a more in-depth analysis would include the effects of compressor speed on performance and heat exchanger size.
 
 ## Appendix: Hand calculations
 
