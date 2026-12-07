@@ -106,7 +106,7 @@ Percent change = (R-1234yf − R-134a) / R-134a × 100
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3 % |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6 % |
 
-\*Each refrigerant's property table measures enthalpy from its own reference point, so the two discharge enthalpies cannot be compared directly. Only differences in enthalpy, such as q\_e or h\_2 − h\_1, can be compared between refrigerants.
+\*Each refrigerant's property table measures enthalpy from its own reference point, so the two discharge enthalpies cannot be compared directly.
 
 Required compressor displacement. With the same rotational speed and volumetric efficiency, V̇\_1 = η\_v V\_d N gives
 
