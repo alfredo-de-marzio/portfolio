@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Automobile A/C Conversion from R-134a to R-1234yf
-description: Thermodynamic analysis of what changes when a car air-conditioning system switches refrigerants while delivering the same cooling.
+description: How switching a car A/C system from R-134a to R-1234yf changes flow rates, compressor size and efficiency at the same cooling load.
 technologies:
   - Thermodynamics
   - Refrigeration cycles
@@ -15,9 +15,9 @@ imagealt: Block diagram of the R-1234yf vapor-compression cycle. Refrigerant flo
 
 ## Overview
 
-Automakers have replaced the refrigerant R-134a with R-1234yf in car air-conditioning systems. This project asks a simple question: if the new system has to deliver exactly the same cooling, what has to change?
+Many new cars use R-1234yf instead of R-134a in their air-conditioning systems. In this project I took an automobile A/C system with a known R-134a design and asked what has to change when it switches to R-1234yf while still delivering the same 6.5 kW of cooling at the same evaporator and condenser temperatures.
 
-Starting from a given R-134a baseline, I analyzed the same vapor-compression cycle using R-1234yf property tables, then compared pressures, flow rates, compressor power, and efficiency between the two refrigerants.
+Using R-1234yf property tables, I found the pressure, enthalpy and phase at each point in the cycle, calculated the system's performance, and compared it with the R-134a baseline. The results show which components need to be redesigned and what the switch costs in efficiency.
 
 ## System and assumptions
 
@@ -25,13 +25,13 @@ The system is a standard vapor-compression cycle: compressor (1 → 2), condense
 
 | Design requirement | Value |
 |---|---|
-| Evaporator cooling capacity, Q̇<sub>e</sub> | 6.50 kW |
+| Evaporator cooling capacity, Q̇\_e | 6.50 kW |
 | Evaporator saturation temperature | 5 °C |
 | Condenser saturation temperature | 50 °C |
 | Compressor inlet | Saturated vapor (no superheat) |
 | Condenser outlet | Saturated liquid (no subcooling) |
-| Compressor isentropic efficiency, η<sub>c</sub> | 0.75 |
-| Expansion valve | Isenthalpic (h<sub>4</sub> = h<sub>3</sub>) |
+| Compressor isentropic efficiency, η\_c | 0.75 |
+| Expansion valve | Isenthalpic (h\_4 = h\_3) |
 
 Other assumptions: steady state, no pressure losses in the heat exchangers or lines, and negligible kinetic and potential energy changes.
 
@@ -41,27 +41,27 @@ Property data: R-1234yf saturated tables (ASHRAE data, course-supplied spreadshe
 
 Both temperatures are exact entries in the saturated temperature table, so no interpolation was needed.
 
-- Evaporator: P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C) = 3.731 bar
-- Condenser: P<sub>2</sub> = P<sub>3</sub> = P<sub>sat</sub>(50 °C) = 13.023 bar
-- Pressure ratio: r<sub>p</sub> = 13.023 / 3.731 = 3.49 (R-134a: 3.64)
+- Evaporator: P\_1 = P\_4 = P\_sat(5 °C) = 3.731 bar
+- Condenser: P\_2 = P\_3 = P\_sat(50 °C) = 13.023 bar
+- Pressure ratio: r\_p = 13.023 / 3.731 = 3.49 (R-134a: 3.64)
 
 ## Part B: Thermodynamic states
 
-State 1, saturated vapor at 5 °C: h<sub>1</sub> = h<sub>g</sub> = 366.52 kJ/kg, s<sub>1</sub> = s<sub>g</sub> = 1.5987 kJ/(kg·K), v<sub>1</sub> = v<sub>g</sub> = 0.048235 m³/kg
+State 1, saturated vapor at 5 °C: h\_1 = h\_g = 366.52 kJ/kg, s\_1 = s\_g = 1.5987 kJ/(kg·K), v\_1 = v\_g = 0.048235 m³/kg
 
-State 3, saturated liquid at 50 °C: h<sub>3</sub> = h<sub>f</sub> = 269.85 kJ/kg
+State 3, saturated liquid at 50 °C: h\_3 = h\_f = 269.85 kJ/kg
 
-State 4, expansion-valve outlet: h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg. At 5 °C this is a two-phase mixture:
+State 4, expansion-valve outlet: h\_4 = h\_3 = 269.85 kJ/kg. At 5 °C this is a two-phase mixture:
 
-x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>) / (h<sub>g</sub> − h<sub>f</sub>) = (269.85 − 206.51) / (366.52 − 206.51) = 0.396
+x\_4 = (h\_4 − h\_f) / (h\_g − h\_f) = (269.85 − 206.51) / (366.52 − 206.51) = 0.396
 
-State 2s, ideal compressor outlet: s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K) at 13.023 bar.
+State 2s, ideal compressor outlet: s\_2s = s\_1 = 1.5987 kJ/(kg·K) at 13.023 bar.
 
-Before looking up the superheated table, I compared s<sub>2s</sub> with the saturated-vapor entropy at the condenser pressure: s<sub>g</sub>(50 °C) = 1.6092 kJ/(kg·K). Because s<sub>2s</sub> < s<sub>g</sub>, state 2s lies inside the saturation dome, so it is a two-phase mixture rather than superheated vapor:
+Before looking up the superheated table, I compared s\_2s with the saturated-vapor entropy at the condenser pressure: s\_g(50 °C) = 1.6092 kJ/(kg·K). Because s\_2s < s\_g, state 2s lies inside the saturation dome, so it is a two-phase mixture rather than superheated vapor:
 
-x<sub>2s</sub> = (s<sub>2s</sub> − s<sub>f</sub>) / (s<sub>g</sub> − s<sub>f</sub>) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.972
+x\_2s = (s\_2s − s\_f) / (s\_g − s\_f) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.972
 
-h<sub>2s</sub> = h<sub>f</sub> + x<sub>2s</sub> (h<sub>g</sub> − h<sub>f</sub>) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
+h\_2s = h\_f + x\_2s (h\_g − h\_f) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
 
 The T-s diagram below shows why: the saturated vapor line of R-1234yf leans to the right, so a vertical (isentropic) line from state 1 ends just inside the dome at the condenser temperature.
 
@@ -69,9 +69,9 @@ The T-s diagram below shows why: the saturated vapor line of R-1234yf leans to t
 
 State 2, actual compressor outlet:
 
-h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub> = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
+h\_2 = h\_1 + (h\_2s − h\_1) / η\_c = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
 
-Since h<sub>2</sub> = 395.95 > h<sub>g</sub>(50 °C) = 391.98 kJ/kg, the actual outlet is superheated vapor.
+Since h\_2 = 395.95 > h\_g(50 °C) = 391.98 kJ/kg, the actual outlet is superheated vapor.
 
 ### State table
 
@@ -89,12 +89,12 @@ Units for the last column: s in kJ/(kg·K), v in m³/kg.
 
 | Quantity | Calculation | Result |
 |---|---|---|
-| Refrigeration effect | q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 366.52 − 269.85 | 96.67 kJ/kg |
-| Mass flow rate | ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = 6.50 / 96.67 | 0.06724 kg/s |
-| Compressor power | Ẇ<sub>c</sub> = ṁ (h<sub>2</sub> − h<sub>1</sub>) = 0.06724 × (395.95 − 366.52) | 1.98 kW |
-| Cooling COP | COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = 6.50 / 1.98 | 3.29 |
-| Condenser heat rejection | Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 + 1.98 | 8.48 kW |
-| Compressor inlet volume flow | V̇<sub>1</sub> = ṁ v<sub>1</sub> = 0.06724 × 0.048235 = 0.003243 m³/s | 11.68 m³/h |
+| Refrigeration effect | q\_e = h\_1 − h\_4 = 366.52 − 269.85 | 96.67 kJ/kg |
+| Mass flow rate | ṁ = Q̇\_e / q\_e = 6.50 / 96.67 | 0.06724 kg/s |
+| Compressor power | Ẇ\_c = ṁ (h\_2 − h\_1) = 0.06724 × (395.95 − 366.52) | 1.98 kW |
+| Cooling COP | COP\_R = Q̇\_e / Ẇ\_c = 6.50 / 1.98 | 3.29 |
+| Condenser heat rejection | Q̇\_c = Q̇\_e + Ẇ\_c = 6.50 + 1.98 | 8.48 kW |
+| Compressor inlet volume flow | V̇\_1 = ṁ v\_1 = 0.06724 × 0.048235 = 0.003243 m³/s | 11.68 m³/h |
 
 ## Part D: Comparison with R-134a
 
@@ -113,11 +113,11 @@ Percent change = (R-1234yf − R-134a) / R-134a × 100
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3 % |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6 % |
 
-\*Each refrigerant's property table measures enthalpy from its own reference point, so the two discharge enthalpies cannot be compared directly. Only differences in enthalpy, such as q<sub>e</sub> or h<sub>2</sub> − h<sub>1</sub>, can be compared between refrigerants.
+\*Each refrigerant's property table measures enthalpy from its own reference point, so the two discharge enthalpies cannot be compared directly. Only differences in enthalpy, such as q\_e or h\_2 − h\_1, can be compared between refrigerants.
 
-Required compressor displacement. With the same rotational speed and volumetric efficiency, V̇<sub>1</sub> = η<sub>v</sub> V<sub>d</sub> N gives
+Required compressor displacement. With the same rotational speed and volumetric efficiency, V̇\_1 = η\_v V\_d N gives
 
-V<sub>d,yf</sub> / V<sub>d,134a</sub> = V̇<sub>1,yf</sub> / V̇<sub>1,134a</sub> = 11.68 / 10.19 = 1.146
+V\_d,yf / V\_d,134a = V̇\_1,yf / V̇\_1,134a = 11.68 / 10.19 = 1.146
 
 so the compressor needs about 14.6 % more displacement.
 
