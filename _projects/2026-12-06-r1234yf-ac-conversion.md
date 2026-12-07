@@ -141,13 +141,17 @@ so the compressor needs about 14.6 % more displacement.
 
 ## Discussion
 
-Changing from R-134a to R-1234yf has no effect on the amount of heat that needs to be removed from the cabin. The main difference is the amount of refrigerant needed to remove that heat. R-1234yf absorbs 96.67 kJ of heat per kilogram compared to 129.20 kJ for R-134a, a difference of 25.2 %. Some of this difference occurs at the expansion valve, where 39.6 % of the R-1234yf flashes to a vapor compared to 32.9 % for R-134a. With less liquid refrigerant to absorb heat in the evaporator, the system must increase the mass flow rate of refrigerant by 33.6 % to provide the same 6.5 kW of cooling.
+R-1234yf has a lower refrigeration effect (96.67 kJ/kg compared to 129.20 kJ/kg for R-134a), so more refrigerant must flow through the evaporator to maintain the same cooling capacity. The required mass flow increases by 33.6 %.
 
-Meeting the same cooling load with a higher mass flow rate necessitates changes to several components of the system. Volumetric flow at the compressor inlet increases by 14.6 %, from 10.19 to 11.68 m³/h. With the same volumetric efficiency and compressor speed, the compressor displacement would have to increase by 14.6 % to achieve the increased flow. The compressor also draws 10.5 % more power (1.98 kW vs 1.79 kW), even though the pressure ratio is slightly lower (3.49 compared to 3.64 for R-134a), because it must compress 33.6 % more mass. The expansion valve would also have to be changed or re-sized to accommodate the increased mass flow of R-1234yf through the system, which is approximately 34 % greater than with R-134a.
+The inlet specific volume of R-1234yf is lower, so the inlet volume flow only increases by 14.6 %. With the same compressor speed and volumetric efficiency, the compressor displacement must increase by 14.6 %.
 
-Other parts of the system see less of an effect. The evaporator pressure increases 2.9 % and the condenser pressure decreases 1.3 %. Because the operating pressures are nearly unchanged, existing components of the system remain within their design limits. The condenser must reject 2.3 % more heat (8.48 kW vs 8.29 kW). Because of these relatively minor changes, R-1234yf is considered a near drop-in replacement. The main disadvantage is the loss in efficiency. The coefficient of performance drops 9.5 %, from 3.63 to 3.29, so the engine must supply more power to the compressor to achieve the same level of cooling as with R-134a.
+Compressor power increases by 10.5 %, even though the pressure ratio decreases from 3.64 to 3.49. Since the cooling capacity stays constant, the COP decreases by 9.5 %. The condenser must also reject 2.3 % more heat at the specified condensing temperature.
 
-Unexpected results were also obtained with this analysis. The ideal compressor outlet (state 2s) lies within the saturation dome of R-1234yf, because the saturated vapor line of R-1234yf on a T-s diagram slants to the right. In reality, the compressor outlet is superheated, so only vapor enters the condenser. In this analysis it was assumed that the temperatures of the evaporator and condenser were constant and that there were no pressure drops across either of the heat exchangers. Other aspects to consider in a more in-depth analysis would include the effects of compressor speed on performance and heat exchanger size.
+The operating pressures change only slightly: the evaporator pressure increases by 2.9 % and the condenser pressure decreases by 1.3 %, so the existing hoses, seals and heat exchangers remain within their pressure ratings.
+
+The expansion valve must accommodate a higher mass flow with different refrigerant properties and operating pressures. Its sizing and calibration therefore need to be checked. The required valve size cannot be determined from the mass-flow increase alone, because density, pressure drop and flashing behavior also affect the flow.
+
+These results show that keeping the cooling capacity and temperatures the same does not keep the compressor and valve requirements the same.
 
 ## Appendix: Hand calculations
 
