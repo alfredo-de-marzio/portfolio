@@ -1,11 +1,10 @@
 ---
 layout: project
-title: Automobile A/C Conversion from R-134a to R-1234yf
-description: How switching a car A/C system from R-134a to R-1234yf changes flow rates, compressor size and efficiency at the same cooling load.
+title: Automobile Air-Conditioning System
+description: Thermodynamic analysis of changing refrigerant from R-134a to R-1234yf while delivering the same cooling.
 technologies:
   - Thermodynamics
   - Refrigeration cycles
-  - Property tables
 featured: false   # change to true to always show this project on your home page
 image: /assets/images/r1234yf-cycle-diagram.png
 imagealt: Block diagram of the R-1234yf vapor-compression cycle. Refrigerant flows from the compressor to the condenser, expansion valve and evaporator through states 1 to 4. Heat leaves the condenser (8.48 kW), work enters the compressor (1.98 kW) and heat enters the evaporator (6.50 kW).
