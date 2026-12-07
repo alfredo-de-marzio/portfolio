@@ -63,10 +63,6 @@ x\_2s = (s\_2s − s\_f) / (s\_g − s\_f) = (1.5987 − 1.2312) / (1.6092 − 1
 
 h\_2s = h\_f + x\_2s (h\_g − h\_f) = 269.85 + 0.972 × (391.98 − 269.85) = 388.59 kJ/kg
 
-The T-s diagram below shows why: the saturated vapor line of R-1234yf leans to the right, so a vertical (isentropic) line from state 1 ends just inside the dome at the condenser temperature.
-
-![T-s diagram of the R-1234yf cycle, showing the ideal compressor outlet 2s just inside the saturation dome and the actual outlet 2 in the superheated region]({{ "/assets/images/r1234yf-ts-diagram.png" | relative_url }})
-
 State 2, actual compressor outlet:
 
 h\_2 = h\_1 + (h\_2s − h\_1) / η\_c = 366.52 + (388.59 − 366.52) / 0.75 = 395.95 kJ/kg
