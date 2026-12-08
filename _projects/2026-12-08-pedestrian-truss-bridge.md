@@ -51,7 +51,7 @@ Using the method of joints, with symmetry for the right half, the largest compre
 
 Aluminum 6061-T6 was chosen over structural steel: for members governed by buckling, a steel member would be about 1.7 times heavier than an aluminum one. Round hollow tubes place material far from the center, giving a large moment of inertia for little weight.
 
-The members were split into two groups. The compression group is sized for buckling of the end post AH, the member with the largest F·L², and the tension group is sized for yield of member CD. Tube properties come from the Australian Aluminium Council round tube table.
+The members were split into two groups. The compression group is sized for buckling of the end post AH, the member with the largest F·L², and the tension group is sized for yield of member CD. Tube properties come from the [Australian Aluminium Council round tube table](https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf) (Aluminium Extrusions Manual, p. 123).
 
 ![Handwritten page 7: comparison with steel and choice of cross-section shape]({{ "/assets/images/bridge-page-07.jpg" | relative_url }})
 
@@ -75,7 +75,7 @@ The midspan deflection was found with the unit-load (virtual work) method, which
 
 ## Step 6: Self-weight and final verification
 
-Each truss weighs 35.1 kg (344 N), about 2.3 % of its load. Since the truss is linear-elastic, treating the self-weight as part of the deck load scales every force and the deflection by 1.023. With self-weight included, the factors of safety are 2.06 in compression and 2.42 in tension, and the deflection is 19.4 mm, so every requirement is met.
+Each truss weighs 35.1 kg, about 2.3 % of its load. Since the truss is linear-elastic, treating the self-weight as part of the deck load scales every force and the deflection by 1.023. With self-weight included, the factors of safety are 2.06 in compression and 2.42 in tension, and the deflection is 19.4 mm, so every requirement is met.
 
 ![Handwritten page 15: truss mass, weight and self-weight assumption]({{ "/assets/images/bridge-page-15.jpg" | relative_url }})
 
@@ -95,7 +95,3 @@ Each truss weighs 35.1 kg (344 N), about 2.3 % of its load. Since the truss is l
 ## Engineering recommendations
 
 The end posts are the critical members, with a factor of safety of 2.06, so any change to the load or the geometry should be checked there first. This analysis only considered buckling in the plane of each truss, so in practice the two trusses should be connected by lateral bracing along the top to keep the compression members from buckling sideways. Real joints are welded or bolted rather than perfect pins, and welding weakens 6061-T6 aluminum near the weld, so the connections need their own design check. To save more weight, a third, smaller tube could be used for the lightly loaded middle verticals (CI, EK and DJ), which would cut the mass by about 18 %. Finally, although aluminum resists corrosion well, anodizing or coating the members is recommended for a bridge exposed to the weather over a gorge.
-
-## Sources
-
-- Australian Aluminium Council, *Aluminium Extrusions Manual* (Dec. 2023), "Round Tube" section properties table, p. 123: [aluminium.org.au](https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf)
