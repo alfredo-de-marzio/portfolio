@@ -5,10 +5,10 @@ description: Design of a 12 m aluminum Pratt truss footbridge that meets a facto
 technologies:
 - Statics
 - Truss analysis
-- Buckling
+- Stress analysis
 featured: false # change to true to always show this project on your home page
-image: /assets/images/bridge-truss-final.jpg
-imagealt: Hand sketch of the final six-panel Pratt truss, 12 m long and 2 m high, with joints A to G on the bottom chord and H to L on the top chord, pinned at A and on a roller at G.
+image: /assets/images/bridge-truss-cover.png
+imagealt: Hand sketch of the final six-panel Pratt truss, 12 m long and 2 m high, with joints A to G along the bottom and H to L along the top, pinned at A and on a roller at G.
 ---
 
 *ENGRD 2020 Statics, portfolio project*
@@ -17,29 +17,11 @@ imagealt: Hand sketch of the final six-panel Pratt truss, 12 m long and 2 m high
 
 The Ithaca community is planning a lightweight pedestrian bridge across a narrow gorge. I designed its side trusses: I chose the truss layout, found the force in every member, selected the material and tube sizes, and checked strength, buckling and deflection while keeping the total weight as low as possible. All calculations were done by hand; the scanned pages are included under each step.
 
-| Design requirement | Value |
-|---|---|
-| Span | 12 m |
-| Truss height | 2.0 to 3.0 m |
-| Bridge width | 2.0 m |
-| Total pedestrian load | 30 kN, uniformly distributed |
-| Minimum factor of safety | 2.0 |
-| Maximum midspan deflection | 25 mm |
-| Supports | Pin and roller |
+The bridge spans 12 m, is 2.0 m wide and rests on a pin at one end and a roller at the other. It must carry a 30 kN pedestrian load spread evenly over the deck. The truss could be anywhere from 2.0 to 3.0 m tall, every member needed a factor of safety of at least 2.0, and the middle of the bridge could not sag more than 25 mm.
 
 ## Final design
 
-| Parameter | Value |
-|---|---|
-| Truss | Pratt, 6 panels of 2 m, height 2 m |
-| Material | Aluminum 6061-T6 (σy = 276 MPa, E = 69 GPa) |
-| Compression members (9) | 60 × 3 mm round tube |
-| Tension members (12) | 25 × 1.2 mm round tube |
-| Lowest factor of safety | 2.06 (end posts, buckling) |
-| Midspan deflection | 19.4 mm (limit 25 mm) |
-| Total mass (2 trusses) | 70.2 kg |
-
-All values include the self-weight of the trusses.
+The final design is a 2 m tall Pratt truss with six 2 m panels, made of aluminum 6061-T6 (yield strength 276 MPa, elastic modulus 69 GPa). The nine members in compression use a 60 × 3 mm round tube, and the twelve members in tension use a 25 × 1.2 mm round tube. With the weight of the trusses included, the lowest factor of safety is 2.06, in the end posts, the middle of the bridge sags 19.4 mm against the 25 mm limit, and the two trusses together weigh 70.2 kg.
 
 ## Step 1: Loading analysis
 
@@ -57,7 +39,7 @@ I chose a Pratt truss: its long diagonals are in tension and cannot buckle, whil
 
 ## Step 3: Member force analysis
 
-Using the method of joints, with symmetry for the right half, the largest compression is in the top chord (IJ, 11.25 kN) and the largest tension is in the bottom chord (CD, 10.0 kN). All diagonals are in tension, as expected for a Pratt truss, and the middle vertical DJ is a zero-force member.
+Using the method of joints, with symmetry for the right half, the largest compression is in the upper horizontal member IJ (11.25 kN) and the largest tension is in the lower horizontal member CD (10.0 kN). All diagonals are in tension, as expected for a Pratt truss, and the middle vertical DJ is a zero-force member.
 
 ![Handwritten page 4: free-body diagram of the truss, support reactions and joint A]({{ "/assets/images/bridge-page-04.jpg" | relative_url }})
 
@@ -67,9 +49,9 @@ Using the method of joints, with symmetry for the right half, the largest compre
 
 ## Step 4: Material selection and member sizing
 
-Aluminum 6061-T6 was chosen over structural steel: for members governed by buckling, mass scales with ρ/√E, which makes steel about 1.7 times heavier. Round hollow tubes place material far from the center, giving a large moment of inertia for little weight.
+Aluminum 6061-T6 was chosen over structural steel: for members governed by buckling, a steel member would be about 1.7 times heavier than an aluminum one. Round hollow tubes place material far from the center, giving a large moment of inertia for little weight.
 
-The members were split into two groups. The compression group is sized for buckling of the end post AH, the member with the largest F·L², and the tension group is sized for yield of the bottom chord CD. Tube properties come from the Australian Aluminium Council round tube table.
+The members were split into two groups. The compression group is sized for buckling of the end post AH, the member with the largest F·L², and the tension group is sized for yield of member CD. Tube properties come from the Australian Aluminium Council round tube table.
 
 ![Handwritten page 7: comparison with steel and choice of cross-section shape]({{ "/assets/images/bridge-page-07.jpg" | relative_url }})
 
@@ -81,7 +63,7 @@ The members were split into two groups. The compression group is sized for buckl
 
 ## Step 5: Deflection analysis
 
-The midspan deflection was found with the unit-load (virtual work) method, δ = Σ nFL/(EA), where F is the member force from the real loads and n is the member force from a 1 N load at midspan joint D. The result is 19.0 mm, below the 25 mm limit.
+The midspan deflection was found with the unit-load (virtual work) method, which combines the member forces from the real loads with the member forces from a 1 N load at midspan joint D. The result is 19.0 mm, below the 25 mm limit.
 
 ![Handwritten page 11: tension factor of safety, unit-load method and unit-load free-body diagram]({{ "/assets/images/bridge-page-11.jpg" | relative_url }})
 
@@ -101,14 +83,18 @@ Each truss weighs 35.1 kg (344 N), about 2.3 % of its load. Since the truss is l
 
 ## Step 7: Design iterations
 
-1. **Solid round rod** for the compression members: it needs about 3 times the area of the 60 × 3 mm tube for the same buckling capacity, so the compression members would be 3 times heavier.
-2. **One tube size (60 × 3 mm) for every member:** it is safe and simpler to build, but at 68.1 kg per truss it is almost twice as heavy as the final design (35.1 kg).
+1. Solid round rod for the compression members: it needs about 3 times the area of the 60 × 3 mm tube for the same buckling capacity, so the compression members would be 3 times heavier.
+2. One tube size (60 × 3 mm) for every member: it is safe and simpler to build, but at 68.1 kg per truss it is almost twice as heavy as the final design (35.1 kg).
 
 ![Handwritten page 17: solid rod and single tube size iterations]({{ "/assets/images/bridge-page-17.jpg" | relative_url }})
 
 ## Step 8: Final design
 
 ![Handwritten page 18: final truss drawing, design parameters and member lists]({{ "/assets/images/bridge-page-18.jpg" | relative_url }})
+
+## Engineering recommendations
+
+The end posts are the critical members, with a factor of safety of 2.06, so any change to the load or the geometry should be checked there first. This analysis only considered buckling in the plane of each truss, so in practice the two trusses should be connected by lateral bracing along the top to keep the compression members from buckling sideways. Real joints are welded or bolted rather than perfect pins, and welding weakens 6061-T6 aluminum near the weld, so the connections need their own design check. To save more weight, a third, smaller tube could be used for the lightly loaded middle verticals (CI, EK and DJ), which would cut the mass by about 18 %. Finally, although aluminum resists corrosion well, anodizing or coating the members is recommended for a bridge exposed to the weather over a gorge.
 
 ## Sources
 
