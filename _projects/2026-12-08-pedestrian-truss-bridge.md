@@ -7,7 +7,7 @@ technologies:
 - Truss analysis
 - Stress analysis
 featured: false # change to true to always show this project on your home page
-image: /assets/images/bridge-truss-cover.png
+image: /assets/images/bridge-truss-sketch.jpg
 imagealt: Hand sketch of the final six-panel Pratt truss, 12 m long and 2 m high, with joints A to G along the bottom and H to L along the top, pinned at A and on a roller at G.
 ---
 
